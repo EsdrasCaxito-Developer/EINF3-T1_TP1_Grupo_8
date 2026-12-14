@@ -39,10 +39,10 @@ O projeto segue a organização modular exigida, separando a definição do TAD 
 
 ```text
 EINFT1_TP1_Grupo8/
-├── pilha.h      # Ficheiro de cabeçalho (estruturas de dados e assinaturas das funções do TAD)
-├── pilha.c      # Implementação das operações da pilha com lista ligada simples
-├── main.c       # Programa principal para testar todas as funcionalidades do TAD
-└── README.md    # Documentação do projeto
+├── pilhas.h      # Ficheiro de cabeçalho (estruturas de dados e assinaturas das funções do TAD)
+├── pilhas.c      # Implementação das operações da pilha com lista ligada simples
+├── main.c        # Programa principal para testar todas as funcionalidades do TAD
+└── README.md     # Documentação do projeto
 ```
 
 ---
