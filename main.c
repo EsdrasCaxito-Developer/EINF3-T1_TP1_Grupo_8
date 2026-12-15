@@ -38,7 +38,13 @@ int main()
                         printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
                         scanf("%d", &rs);
 
-                        if(rs == 1) p = criar();
+                        if(rs == 1){
+                            p = criar();
+
+                            printf("\nInforme o valor: ")      ;
+                            scanf("%d", &n);
+                            p = push(p, n);
+                        }
                     }
                     break;
                 

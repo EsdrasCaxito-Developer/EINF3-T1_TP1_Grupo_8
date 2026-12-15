@@ -53,18 +53,22 @@ Pilha* pop(Pilha* p){
 Pilha* pop_n(Pilha* p, int n){
     if(p){
         if(p->topo){
-            Lista* r = NULL;
-            int m = 0;
-            
-            while(p->topo && m < n){
-                r = p->topo;
-                p->topo = r->prox;
-                m++;
-                free(r);
+            if(n > 0){
+                Lista* r = NULL;
+                int m = 0;
+                
+                while(p->topo && m < n){
+                    r = p->topo;
+                    p->topo = r->prox;
+                    m++;
+                    free(r);
+                }
+                
+                printf("\n%d elementos removidos", m);
+                if(p->topo == NULL) printf("\nPilha vazia!");
             }
+            else printf("Impossivel remover, dado ao numero <= 0");
             
-            if(m == n) printf("\nElementos removidos");
-            if(p->topo == NULL) printf("\nPilha vazia!");
         }
         else printf("\nPilha vazia!");
     }
@@ -87,22 +91,23 @@ int pop2(Pilha** p){
     }
 }
 
-
 Pilha* mostrar(Pilha* p){
     if(p){
         if(p->topo){
             Pilha* p2 = criar();
             
-            while(p->topo){
-                printf("\n%d", p->topo->valor);
-                if(p->topo) p2 = push(p2, pop2(&p));
-            }
-            
-            while(p2->topo){
-                p = push(p, pop2(&p2));
-            }
+            if(p2){
+                while(p->topo){
+                    printf("\n%d", p->topo->valor);
+                    if(p->topo) p2 = push(p2, pop2(&p));
+                }
+                
+                while(p2->topo){
+                    p = push(p, pop2(&p2));
+                }
 
-            free(p2);
+                free(p2);   
+            }
         }
         else printf("\nPilha vazia!");
     }
@@ -115,19 +120,22 @@ Pilha* substituicao(Pilha* p, int n, int m){
         if(p->topo){
             Pilha* p2 = criar();
             
-            while(p->topo){
-                if(p->topo && p->topo->valor != n) p2 = push(p2, pop2(&p));
-                else{
-                    p = pop(p);
-                    p2 = push(p2, m);
+            if(p2){
+                while(p->topo){
+                    if(p->topo && p->topo->valor != n) p2 = push(p2, pop2(&p));
+                    else{
+                        p = pop(p);
+                        p2 = push(p2, m);
+                        n = 0;
+                    }
                 }
-            }
-            
-            while(p2->topo){
-                p = push(p, pop2(&p2));
-            }
+                
+                while(p2->topo){
+                    p = push(p, pop2(&p2));
+                }
 
-            free(p2);
+                free(p2);
+            }
         }
     }
     
@@ -136,15 +144,12 @@ Pilha* substituicao(Pilha* p, int n, int m){
 
 Pilha* destruir(Pilha* p){
     if(p){
-        if(p->topo){
-            while(p->topo){
-                p = pop(p);
-            }
-            
-            p->topo = NULL;
-            free(p);
+        while(p->topo){
+            p = pop(p);
         }
     }
+    
+    free(p);
     
     return NULL;
 }
