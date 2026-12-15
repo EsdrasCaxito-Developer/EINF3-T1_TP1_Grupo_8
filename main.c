@@ -5,14 +5,17 @@
 int main()
 {
     int rs, n, m;
-    
-    printf("Iniciar uma pilha: [1/0]: ");
+    printf("\n====================== PILHAS ======================\n");
+    printf("====================================================\n");
+    printf("\nIniciar uma pilha: [1/0]: ");
     scanf("%d", &rs);
     
     if(rs == 1){
         system("cls");
         Pilha* p = criar(p);
         do{
+            printf("\n====================== PILHAS ======================\n");
+            printf("====================================================\n");
             printf("\n0-Sair");
             printf("\n1-PUSH");
             printf("\n2-POP");
