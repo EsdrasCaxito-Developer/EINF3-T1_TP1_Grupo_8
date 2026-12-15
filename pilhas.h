@@ -1,158 +1,23 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "pilhas.h"
+typedef struct no Lista;
+typedef struct p Pilha;
 
+//Inicializar pilha – cria a pilha vazia
+Pilha* criar(Pilha* P);
 
-struct no{
-    int valor;
-    struct no* prox;
-};
+//Push – insere um elemento na pilha
+Pilha* push(Pilha* p, int n);
 
-struct p{
-    Lista* topo;
-};
+//Pop – remove um elemento da pilha
+Pilha* pop(Pilha* p);
 
-Pilha* criar(Pilha* P){
-    Pilha* novo = (Pilha*) malloc(sizeof(Pilha));
-    
-    if(novo){
-        novo->topo = NULL;                                                      
-    }
-    
-    return novo;
-}
+//Pop(n) - remove os n elementos do topo da pilha
+Pilha* pop_n(Pilha* p, int n);
 
-Pilha* push(Pilha* p, int n){
-    if(p){
-        Lista* novo = (Lista*) malloc(sizeof(Lista));
-        
-        if(novo){
-            novo->valor = n;
-            novo->prox = p->topo;
-            p->topo = novo;
-        }
-    }
-    
-    return p;
-}
+//Impressão sem destruir a pilha – imprime todos os elementos da pilha
+Pilha* mostrar(Pilha* p);
 
-Pilha* pop(Pilha* p){
-    if(p){
-        if(p->topo){
-            Lista* r = p->topo;
-            p->topo = r->prox;
-            free(r);
-        }
-        else printf("\nPilha vazia!");
-    }
-    else printf("\nPilha nao existe!");
-    
-    return p;
-}
+//Substituição de um elemento na pilha – substitui um elemento específico da pilha
+Pilha* substituicao(Pilha* p, int n, int m);
 
-Pilha* pop_n(Pilha* p, int n){
-    if(p){
-        if(p->topo){
-            Lista* r = NULL;
-            int m = 0;
-            
-            while(p->topo && m < n){
-                r = p->topo;
-                p->topo = r->prox;
-                m++;
-                free(r);
-            }
-            
-            if(m == n) printf("\nElementos removidos");
-            if(p->topo == NULL) printf("\nPilha vazia!");
-        }
-        else printf("\nPilha vazia!");
-    }
-    else printf("\nPilha nao existe!");
-    
-    return p;
-}
-
-int pop2(Pilha** p){
-    if(p && *p){
-        if((*p)->topo){
-            
-            Lista* r = (*p)->topo;
-            (*p)->topo = r->prox;
-            int n = r->valor;
-                
-            free(r);
-            return n;            
-        }
-    }
-}
-
-
-Pilha* mostrar(Pilha* p){
-    if(p){
-        if(p->topo){
-            Pilha* p2 = criar(p2);
-            
-            while(p->topo){
-                printf("\n%d", p->topo->valor);
-                p2 = push(p2, pop2(&p));
-            }
-            
-            while(p2->topo){
-                p = push(p, pop2(&p2));
-            }
-        }
-        else printf("\nPilha vazia!");
-    }
-    
-    return p;
-}
-
-Pilha* substituicao(Pilha* p, int n, int m){
-    if(p){
-        if(p->topo){
-            Pilha* p2 = criar(p2);
-            
-            while(p->topo){
-                if(p->topo->valor != n) p2 = push(p2, pop2(&p));
-                else{
-                    p = pop(p);
-                    p2 = push(p2, m);
-                }
-            }
-            
-            while(p2->topo){
-                p = push(p, pop2(&p2));
-            }
-        }
-    }
-    
-    return p;
-}
-
-Pilha* destruir(Pilha* p){
-    if(p){
-        if(p->topo){
-            while(p->topo){
-                p = pop(p);
-            }
-            
-            p->topo = NULL;
-        }
-    }
-    
-    return p;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
+//Destruir a pilha
+Pilha* destruir(Pilha* p);

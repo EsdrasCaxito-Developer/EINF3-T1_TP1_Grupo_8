@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "pilhas.h"
 
 int main()
@@ -57,8 +58,9 @@ int main()
                     break;
             }
             
-            printf("\n");
+            printf("\n\n");
             system("pause");
+            system("cls");
         }while(rs != 0);
     }
 
