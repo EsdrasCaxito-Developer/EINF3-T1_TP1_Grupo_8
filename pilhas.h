@@ -2,7 +2,7 @@ typedef struct no Lista;
 typedef struct p Pilha;
 
 //Inicializar pilha – cria a pilha vazia
-Pilha* criar(Pilha* P);
+Pilha* criar();
 
 //Push – insere um elemento na pilha
 Pilha* push(Pilha* p, int n);

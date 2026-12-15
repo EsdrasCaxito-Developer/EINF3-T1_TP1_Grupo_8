@@ -12,7 +12,7 @@ int main()
     
     if(rs == 1){
         system("cls");
-        Pilha* p = criar(p);
+        Pilha* p = criar();
         do{
             printf("\n====================== PILHAS ======================\n");
             printf("====================================================\n");
@@ -29,35 +29,80 @@ int main()
             system("cls");
             switch(rs){
                 case 1:
-                    printf("\nInforme o valor: ")      ;
-                    scanf("%d", &n);
-                    p = push(p, n);
+                    if(p){
+                        printf("\nInforme o valor: ")      ;
+                        scanf("%d", &n);
+                        p = push(p, n);
+                    } 
+                    else{
+                        printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
+                        scanf("%d", &rs);
+
+                        if(rs == 1) p = criar();
+                    }
                     break;
                 
                 case 2:
-                    p = pop(p);
+                    if(p) p = pop(p);
+                    else{
+                        printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
+                        scanf("%d", &rs);
+
+                        if(rs == 1) p = criar();
+                    }
                     break;
                 
                 case 3:
-                    printf("\nInforme a quantidade de remocoes: ");
-                    scanf("%d", &n);
-                    p = pop_n(p, n);
+                    if(p){
+                        printf("\nInforme a quantidade de remocoes: ");
+                        scanf("%d", &n);
+                        p = pop_n(p, n);
+
+                    }
+                    else{
+                        printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
+                        scanf("%d", &rs);
+
+                        if(rs == 1) p = criar();
+                    }
                     break;
                 
                 case 4:
-                    p = mostrar(p);
+                    if(p){
+                        p = mostrar(p);
+                    }
+                    else{
+                        printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
+                        scanf("%d", &rs);
+
+                        if(rs == 1) p = criar();
+                    }
                     break;
                 
                 case 5:
-                    printf("\nInforme o valor a substituir: ");
-                    scanf("%d", &n);
-                    printf("Informe o novo valor:         ");
-                    scanf("%d", &m);
-                    p = substituicao(p, n, m);
+                    if(p){
+                        printf("\nInforme o valor a substituir: ");
+                        scanf("%d", &n);
+                        printf("Informe o novo valor:         ");
+                        scanf("%d", &m);
+                        p = substituicao(p, n, m);
+                    }
+                    else{
+                        printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
+                        scanf("%d", &rs);
+
+                        if(rs == 1) p = criar();
+                    }
                     break;
                     
                 case 6:
-                    p = destruir(p);
+                    if (p) p = destruir(p);
+                    else{
+                        printf("\nA pilha foi destruida, deseja criar outra [1/0]: ");
+                        scanf("%d", &rs);
+
+                        if(rs == 1) p = criar();
+                    }
                     break;
             }
             

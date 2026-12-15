@@ -12,7 +12,7 @@ struct p{
     Lista* topo;
 };
 
-Pilha* criar(Pilha* P){
+Pilha* criar(){
     Pilha* novo = (Pilha*) malloc(sizeof(Pilha));
     
     if(novo){
@@ -91,16 +91,18 @@ int pop2(Pilha** p){
 Pilha* mostrar(Pilha* p){
     if(p){
         if(p->topo){
-            Pilha* p2 = criar(p2);
+            Pilha* p2 = criar();
             
             while(p->topo){
                 printf("\n%d", p->topo->valor);
-                p2 = push(p2, pop2(&p));
+                if(p->topo) p2 = push(p2, pop2(&p));
             }
             
             while(p2->topo){
                 p = push(p, pop2(&p2));
             }
+
+            free(p2);
         }
         else printf("\nPilha vazia!");
     }
@@ -111,10 +113,10 @@ Pilha* mostrar(Pilha* p){
 Pilha* substituicao(Pilha* p, int n, int m){
     if(p){
         if(p->topo){
-            Pilha* p2 = criar(p2);
+            Pilha* p2 = criar();
             
             while(p->topo){
-                if(p->topo->valor != n) p2 = push(p2, pop2(&p));
+                if(p->topo && p->topo->valor != n) p2 = push(p2, pop2(&p));
                 else{
                     p = pop(p);
                     p2 = push(p2, m);
@@ -124,6 +126,8 @@ Pilha* substituicao(Pilha* p, int n, int m){
             while(p2->topo){
                 p = push(p, pop2(&p2));
             }
+
+            free(p2);
         }
     }
     
@@ -138,10 +142,11 @@ Pilha* destruir(Pilha* p){
             }
             
             p->topo = NULL;
+            free(p);
         }
     }
     
-    return p;
+    return NULL;
 }
 
 
