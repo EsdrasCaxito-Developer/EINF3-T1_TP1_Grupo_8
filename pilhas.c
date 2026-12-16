@@ -77,18 +77,20 @@ Pilha* pop_n(Pilha* p, int n){
     return p;
 }
 
-int pop2(Pilha** p){
-    if(p && *p){
-        if((*p)->topo){
+int pop2(Pilha* p, int* valor){
+    if(p){
+        if(p->topo){
             
-            Lista* r = (*p)->topo;
-            (*p)->topo = r->prox;
-            int n = r->valor;
+            Lista* r = p->topo;
+            p->topo = r->prox;
+            *valor = r->valor;
                 
             free(r);
-            return n;            
+            return 1;            
         }
     }
+
+    return 0;
 }
 
 Pilha* mostrar(Pilha* p){
@@ -97,13 +99,21 @@ Pilha* mostrar(Pilha* p){
             Pilha* p2 = criar();
             
             if(p2){
+                int n;
+
                 while(p->topo){
                     printf("\n%d", p->topo->valor);
-                    if(p->topo) p2 = push(p2, pop2(&p));
+                    if(p->topo) {
+                        if(pop2(p, &n) == 1){
+                            p2 = push(p2, n);
+                        }
+                    }
                 }
                 
                 while(p2->topo){
-                    p = push(p, pop2(&p2));
+                    if(pop2(p2, &n) == 1){
+                        p = push(p, n);
+                    }
                 }
 
                 free(p2);   
@@ -121,8 +131,13 @@ Pilha* substituicao(Pilha* p, int n, int m){
             Pilha* p2 = criar();
             
             if(p2){
+                int v;
                 while(p->topo){
-                    if(p->topo && p->topo->valor != n) p2 = push(p2, pop2(&p));
+                    if(p->topo && p->topo->valor != n){
+                        if(pop2(p, &v) == 1){
+                            p2 = push(p2, v);
+                        }
+                    }
                     else{
                         p = pop(p);
                         p2 = push(p2, m);
@@ -131,7 +146,9 @@ Pilha* substituicao(Pilha* p, int n, int m){
                 }
                 
                 while(p2->topo){
-                    p = push(p, pop2(&p2));
+                    if(pop2(p2, &v) == 1){
+                        p = push(p, v);
+                    }
                 }
 
                 free(p2);
@@ -153,8 +170,6 @@ Pilha* destruir(Pilha* p){
     
     return NULL;
 }
-
-
 
 
 

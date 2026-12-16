@@ -9,7 +9,7 @@ Pilha* push(Pilha* p, int n);
 
 //Pop – remove um elemento da pilha
 Pilha* pop(Pilha* p);
-int pop2(Pilha** p);
+int pop2(Pilha* p, int* valor);
 
 //Pop(n) - remove os n elementos do topo da pilha
 Pilha* pop_n(Pilha* p, int n);
