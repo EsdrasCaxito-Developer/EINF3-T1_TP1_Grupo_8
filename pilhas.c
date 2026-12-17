@@ -77,6 +77,12 @@ Pilha* pop_n(Pilha* p, int n){
     return p;
 }
 
+/*
+    pop2 - funciona sem ponteiro duplo (**) porque Pilha* p já é um ponteiro
+    para o descritor da pilha, e o que estás a alterar é o conteúdo dentro 
+    dessa estrutura (p->topo), não o endereço do descritor em si.
+*/
+
 int pop2(Pilha* p, int* valor){
     if(p){
         if(p->topo){
